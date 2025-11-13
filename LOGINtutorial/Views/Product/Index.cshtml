@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2>Products</h2>
+
+@if (TempData["msg"] is string m)
+{
+    <div class="alert alert-success">@m</div>
+}
+
+<div class="mb-3">
+    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-primary">View Cart</a>
+</div>
+
+<table class="table table-sm table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th style="width:180px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Id</td>
+                <td>@p.Name</td>
+                <td>@p.Price.ToString("C")</td>
+                <td>
+                    <a asp-action="AddToCart"
+                       asp-route-id="@p.Id"
+                       class="btn btn-primary btn-sm">
+                        <i class="bi bi-cart-plus"></i> Add
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

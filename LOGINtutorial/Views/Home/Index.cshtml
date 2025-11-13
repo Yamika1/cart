@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<style>
+    body {
+        background-image: url("/images/Screenshot 2025-09-13 202117.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+    }
+</style>
+
+@if (User.Identity.IsAuthenticated)
+{
+    <p> You are logged in as: <strong>@User.Identity.Name</strong></p>
+}
+else
+{
+    <p>You are not logged in.</p>
+}
+
